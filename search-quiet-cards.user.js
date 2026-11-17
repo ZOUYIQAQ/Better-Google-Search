@@ -2,7 +2,7 @@
 // @name         谷歌搜索样式优化 · MD3 风格
 // @name:zh-CN   谷歌搜索样式优化 · MD3 风格
 // @namespace    local.google-search.quiet-cards
-// @version      1.9.25
+// @version      1.9.26
 // @description  MD3 风格的 Google 搜索样式优化，支持卡片瀑布流、实时设置与自动翻页，兼容百度、必应、搜狗。
 // @author       dot
 // @downloadURL  https://raw.githubusercontent.com/ZOUYIQAQ/Better-Google-Search/main/search-quiet-cards.user.js
@@ -1461,8 +1461,9 @@ html[data-gqc-active="true"] .gqc-top .SLPe5b {
   max-width: 100% !important;
   width: auto !important;
 }
+/* 原生透明包装层不会生成网格项，主结果列仍需覆盖 Google 的原生列位。 */
 html[data-gqc-active="true"] .gqc-primary {
-  grid-column: 1;
+  grid-column: 1 !important;
 }
 html[data-gqc-active="true"] .gqc-sidebar {
   grid-column: 1 !important;
@@ -4081,8 +4082,11 @@ html[data-gqc-active="true"] #searchform [name="q"]:focus-visible {
     stylePagination();
     styleRelatedSearches();
     styleResultLinks();
+    // 已融入主结果的知识面板由瀑布流布局，不再参与外层网格。
     const sideAvailable =
       side &&
+      !scope.contains(side) &&
+      !column.contains(side) &&
       !side.hidden &&
       side.getAttribute("aria-hidden") !== "true" &&
       side.textContent.trim();

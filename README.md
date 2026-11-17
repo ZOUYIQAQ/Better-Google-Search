@@ -1,6 +1,6 @@
 # 谷歌搜索样式优化 · MD3 风格
 
-采用 Material Design 3（MD3）风格，以 Google 为主，兼容百度、必应与搜狗的搜索结果页美化脚本。当前版本：**1.9.25**。
+采用 Material Design 3（MD3）风格，以 Google 为主，兼容百度、必应与搜狗的搜索结果页美化脚本。当前版本：**1.9.26**。
 
 ## 预览
 
@@ -33,8 +33,8 @@
 ## 安装
 
 1. 安装暴力猴或 Tampermonkey。
-2. 点击 [安装统一脚本](https://raw.githubusercontent.com/ZOUYIQAQ/Better-Google-Search/main/search-quiet-cards.user.js)，在脚本管理器中确认安装。
-3. 打开搜索结果页。旧版独立脚本请手动停用，避免重复运行。
+2. 点击 [安装或更新至 1.9.26](https://raw.githubusercontent.com/ZOUYIQAQ/Better-Google-Search/main/search-quiet-cards.user.js?v=1.9.26)，在脚本管理器中确认安装或更新。
+3. 打开或刷新 Google 搜索结果页。旧版独立脚本请手动停用，避免重复运行。
 
 只需安装 `search-quiet-cards.user.js` 一份文件。
 
@@ -54,6 +54,11 @@
 点击脚本管理器图标，在本脚本下方选择 **“界面设置”**。各搜索站点独立保存外观配置。
 
 “平台注入”可分别关闭 Google、百度、必应、搜狗。修改当前平台时会自动刷新一次，使已添加的样式、卡片、链接改动、广告过滤及翻页功能完整退出。关闭后再次刷新仍保持原生页面，只保留管理器设置入口用于重新开启。其他已打开的对应平台标签页也会同步刷新还原；关闭一个平台不会关闭其余平台。
+
+## 1.9.26 更新
+
+- 修复 Google 搜索「小红书」等带知识面板的结果页中，卡片挤到右侧窄列的问题。知识面板融入结果列表后，主结果保持居中。
+- 独立 Chrome 回归覆盖桌面双列、桌面单列和 390 像素窄屏。桌面双列总宽 1200 像素，每张卡片宽 590 像素。42 项逻辑测试通过。
 
 ## 1.9.25 更新
 
@@ -193,6 +198,8 @@
 node --check search-quiet-cards.user.js
 node --test tests/*.test.cjs
 ```
+
+Google 结果宽度回归需要 Python、Playwright 和 Chromium，运行 `python tests/google-result-width.py`。可用 `CHROMIUM_EXECUTABLE` 指定本机浏览器。
 
 ## 参考
 
